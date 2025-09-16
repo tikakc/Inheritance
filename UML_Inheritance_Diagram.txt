@@ -1,0 +1,125 @@
+UML INHERITANCE HIERARCHY DIAGRAM
+==================================
+
+                    ┌─────────────────────────────────┐
+                    │            Person               │
+                    ├─────────────────────────────────┤
+                    │ - firstName: String             │
+                    │ - lastName: String              │
+                    │ - ID: String                    │
+                    │ - title: String                 │
+                    │ - YOB: int                      │
+                    ├─────────────────────────────────┤
+                    │ + Person()                      │
+                    │ + Person(String, String,        │
+                    │          String, String, int)   │
+                    │ + Person(String, String, String)│
+                    │ + getFirstName(): String        │
+                    │ + getLastName(): String         │
+                    │ + getID(): String               │
+                    │ + getTitle(): String            │
+                    │ + getYOB(): int                 │
+                    │ + setFirstName(String): void    │
+                    │ + setLastName(String): void     │
+                    │ + setTitle(String): void        │
+                    │ + setYOB(int): void             │
+                    │ + fullName(): String            │
+                    │ + formalName(): String          │
+                    │ + getAge(): String              │
+                    │ + toCSV(): String               │
+                    │ + toJSON(): String              │
+                    │ + toXML(): String               │
+                    │ + toString(): String            │
+                    │ + equals(Object): boolean       │
+                    └─────────────────────────────────┘
+                                     △
+                                     │ extends
+                                     │
+                    ┌─────────────────────────────────┐
+                    │            Worker               │
+                    ├─────────────────────────────────┤
+                    │ - hourlyPayRate: double         │
+                    ├─────────────────────────────────┤
+                    │ + Worker()                      │
+                    │ + Worker(String, String, String,│
+                    │          String, int, double)   │
+                    │ + Worker(String, String, String,│
+                    │          double)                │
+                    │ + getHourlyPayRate(): double    │
+                    │ + setHourlyPayRate(double): void│
+                    │ + calculateWeeklyPay(double):   │
+                    │   double                        │
+                    │ + displayWeeklyPay(double): void│
+                    │ + toCSV(): String      ◄override│
+                    │ + toJSON(): String     ◄override│
+                    │ + toXML(): String      ◄override│
+                    │ + toString(): String   ◄override│
+                    │ + equals(Object): boolean ◄override│
+                    └─────────────────────────────────┘
+                                     △
+                                     │ extends
+                                     │
+                    ┌─────────────────────────────────┐
+                    │         SalaryWorker            │
+                    ├─────────────────────────────────┤
+                    │ - annualSalary: double          │
+                    ├─────────────────────────────────┤
+                    │ + SalaryWorker()                │
+                    │ + SalaryWorker(String, String,  │
+                    │                String, String,  │
+                    │                int, double)     │
+                    │ + SalaryWorker(String, String,  │
+                    │                String, double)  │
+                    │ + getAnnualSalary(): double     │
+                    │ + setAnnualSalary(double): void │
+                    │ + calculateWeeklyPay(double):   │
+                    │   double              ◄override │
+                    │ + displayWeeklyPay(double):     │
+                    │   void                ◄override │
+                    │ + toCSV(): String     ◄override │
+                    │ + toJSON(): String    ◄override │
+                    │ + toXML(): String     ◄override │
+                    │ + toString(): String  ◄override │
+                    │ + equals(Object): boolean ◄override│
+                    └─────────────────────────────────┘
+
+INHERITANCE RELATIONSHIPS:
+=========================
+
+Person (Base Class)
+  ↑ extends
+Worker (Inherits from Person)
+  ↑ extends  
+SalaryWorker (Inherits from Worker)
+
+KEY INHERITANCE FEATURES:
+========================
+
+1. FIELD INHERITANCE:
+   • SalaryWorker inherits ALL Person fields (firstName, lastName, ID, title, YOB)
+   • SalaryWorker inherits Worker field (hourlyPayRate) but doesn't use it
+   • Each class adds only ONE new field as specified
+
+2. METHOD INHERITANCE:
+   • SalaryWorker can use ALL Person methods (fullName, formalName, getAge, etc.)
+   • SalaryWorker inherits Worker methods but overrides key ones
+
+3. METHOD OVERRIDING:
+   • Worker overrides: toCSV(), toJSON(), toXML(), toString(), equals()
+   • SalaryWorker overrides: calculateWeeklyPay(), displayWeeklyPay() + all format methods
+
+4. CONSTRUCTOR CHAINING:
+   • Worker() calls super() → Person()
+   • SalaryWorker() calls super() → Worker() → Person()
+
+5. POLYMORPHISM:
+   • SalaryWorker IS-A Worker IS-A Person
+   • Can store SalaryWorker in ArrayList<Worker>
+   • Method calls resolved at runtime based on actual object type
+
+LEGEND:
+=======
+△ = Inheritance relationship (extends)
+◄ = Method override
+- = private field
++ = public method
